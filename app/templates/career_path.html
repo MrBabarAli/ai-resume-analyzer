@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Career Path - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-road me-2"></i>Your Career Path Visualization</h4>
+            </div>
+            <div class="card-body">
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Based on your skills, here's a visualization of potential career progression paths.
+                </div>
+                
+                <!-- Career Timeline -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="position-relative">
+                            <!-- Timeline line -->
+                            <div class="position-absolute start-50 translate-middle-x" style="width: 4px; height: 100%; background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));"></div>
+                            
+                            {% for level in career_levels %}
+                                {% if level.roles %}
+                                <div class="row mb-5 {% if loop.index is odd %}flex-row{% else %}flex-row-reverse{% endif %}">
+                                    <div class="col-5 {% if loop.index is odd %}text-end{% endif %}">
+                                        <div class="card">
+                                            <div class="card-header bg-{% if loop.index == 1 %}success{% elif loop.index == 2 %}info{% elif loop.index == 3 %}warning{% else %}danger{% endif %} text-white">
+                                                <h5 class="mb-0">{{ level.level }}</h5>
+                                                <small>{{ level.years }} years</small>
+                                            </div>
+                                            <div class="card-body">
+                                                {% for role in level.roles %}
+                                                    <div class="mb-2 p-2 border rounded">
+                                                        <strong>{{ role.role }}</strong>
+                                                        <div class="progress mt-1" style="height: 5px;">
+                                                            <div class="progress-bar" style="width: {{ role.match_score }}%;"></div>
+                                                        </div>
+                                                        <small class="text-muted">{{ role.match_score }}% match</small>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-2 text-center">
+                                        <div class="rounded-circle bg-white p-3 d-inline-block shadow">
+                                            <i class="fas {% if loop.index == 1 %}fa-seedling{% elif loop.index == 2 %}fa-tree{% elif loop.index == 3 %}fa-crown{% else %}fa-star{% endif %} fa-2x text-primary"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-5"></div>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Career Recommendations -->
+                <div class="row mt-4">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-bullseye me-2"></i>Next Step Recommendations</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if career_levels[1].roles %}
+                                    <h6>Consider applying for:</h6>
+                                    {% for role in career_levels[1].roles[:3] %}
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span>{{ role.role }}</span>
+                                            <span class="badge bg-primary">{{ role.match_score }}% match</span>
+                                        </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted">Build more experience to see mid-level recommendations</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Estimated Timeline</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Entry → Mid Level</span>
+                                        <span class="badge bg-info">2-3 years</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Mid → Senior Level</span>
+                                        <span class="badge bg-info">3-4 years</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Senior → Lead/Manager</span>
+                                        <span class="badge bg-info">4-5 years</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('skill_gap_analysis') }}" class="btn btn-primary">
+                        <i class="fas fa-chart-line me-2"></i>Analyze Skill Gaps
+                    </a>
+                    <a href="{{ url_for('match_job') }}" class="btn btn-success">
+                        <i class="fas fa-briefcase me-2"></i>Find Jobs
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

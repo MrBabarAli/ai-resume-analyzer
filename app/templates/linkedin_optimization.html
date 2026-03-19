@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}LinkedIn Optimization - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fab fa-linkedin me-2"></i>LinkedIn Profile Optimization</h4>
+            </div>
+            <div class="card-body">
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Your skills: {% for skill in skills[:10] %}<span class="badge bg-primary me-1">{{ skill }}</span>{% endfor %}
+                </div>
+                
+                <p class="lead mb-4">Generate an optimized LinkedIn headline and summary based on your skills.</p>
+                
+                <form method="POST" class="mb-4">
+                    <div class="mb-3">
+                        <label for="target_role" class="form-label">Target Job Role (Optional)</label>
+                        <input type="text" class="form-control" id="target_role" name="target_role" 
+                               placeholder="e.g., Data Scientist, Software Engineer">
+                        <div class="form-text">Helps tailor the headline to your desired role</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-magic me-2"></i>Generate LinkedIn Content
+                    </button>
+                </form>
+                
+                <div class="card bg-light">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-tips me-2"></i>LinkedIn Profile Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li>Use a professional profile photo</li>
+                            <li>Create a compelling headline (120 characters)</li>
+                            <li>Write a detailed summary with keywords</li>
+                            <li>List all your relevant skills</li>
+                            <li>Get recommendations from colleagues</li>
+                            <li>Share relevant content regularly</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

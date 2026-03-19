@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Improvement - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-magic me-2"></i>Resume Improvement Suggestions</h4>
+            </div>
+            <div class="card-body">
+                
+                <!-- Overall Score -->
+                <div class="row mb-4">
+                    <div class="col-md-6 offset-md-3">
+                        <div class="card text-center {% if analysis.scores.overall >= 80 %}bg-success{% elif analysis.scores.overall >= 60 %}bg-info{% else %}bg-warning{% endif %} text-white">
+                            <div class="card-body">
+                                <h2>Resume Strength Score</h2>
+                                <div class="display-1">{{ analysis.scores.overall }}%</div>
+                                <p class="lead">{{ analysis.strength_level }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Score Breakdown -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">Sections</h6>
+                            </div>
+                            <div class="card-body text-center">
+                                <h3>{{ analysis.scores.section_completeness }}%</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">Contact Info</h6>
+                            </div>
+                            <div class="card-body text-center">
+                                <h3>{{ analysis.scores.contact_info }}%</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">Skills</h6>
+                            </div>
+                            <div class="card-body text-center">
+                                <h3>{{ analysis.scores.skills_presentation }}%</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">Action Verbs</h6>
+                            </div>
+                            <div class="card-body text-center">
+                                <h3>{{ analysis.scores.action_verbs }}%</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Improvement Suggestions -->
+                <div class="card mb-4 border-warning">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Top Improvement Suggestions</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% for suggestion in analysis.suggestions %}
+                                <li class="list-group-item">
+                                    <i class="fas fa-arrow-right text-primary me-2"></i>
+                                    {{ suggestion }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Keyword Analysis -->
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-key me-2"></i>Keyword Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for kw in keyword_analysis.keywords %}
+                                <div class="col-md-4 mb-2">
+                                    <span class="badge {% if kw.status == 'good' %}bg-success{% elif kw.status == 'fair' %}bg-warning{% else %}bg-danger{% endif %} p-2">
+                                        {{ kw.keyword }}: {{ kw.count }}x
+                                    </span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        
+                        {% if keyword_analysis.missing_keywords %}
+                            <div class="alert alert-warning mt-3">
+                                <strong>Missing keywords:</strong> {{ keyword_analysis.missing_keywords|join(', ') }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Improvement Plan -->
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Prioritized Improvement Plan</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for item in improvement_plan %}
+                            <div class="card mb-3 border-{{ 'danger' if item.priority == 'High' else 'warning' if item.priority == 'Medium' else 'info' }}">
+                                <div class="card-header bg-{{ 'danger' if item.priority == 'High' else 'warning' if item.priority == 'Medium' else 'info' }} text-white">
+                                    <h6 class="mb-0">
+                                        {{ item.priority }} Priority: {{ item.category }}
+                                        <span class="badge bg-light text-dark float-end">{{ item.time_estimate }}</span>
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <h6>{{ item.action }}</h6>
+                                    <p class="text-muted">{{ item.details }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

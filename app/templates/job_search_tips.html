@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Job Search Tips - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-search me-2"></i>Job Search Tips & Resources</h4>
+            </div>
+            <div class="card-body">
+                
+                <div class="row">
+                    <!-- Networking Tips -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-handshake me-2"></i>Networking Tips</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    {% for tip in networking_tips %}
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            {{ tip }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Search Tips -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border-info">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="fas fa-bullseye me-2"></i>Job Search Tips</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    {% for tip in job_search_tips %}
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check-circle text-info me-2"></i>
+                                            {{ tip }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Interview Tips -->
+                <div class="card mb-4 border-warning">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="fas fa-comments me-2"></i>Interview Preparation</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-question-circle fa-3x text-primary mb-3"></i>
+                                        <h6>Research the Company</h6>
+                                        <p class="small">Learn about their products, culture, and recent news</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-star fa-3x text-success mb-3"></i>
+                                        <h6>Prepare STAR Stories</h6>
+                                        <p class="small">Situation, Task, Action, Result examples</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-question fa-3x text-info mb-3"></i>
+                                        <h6>Prepare Questions</h6>
+                                        <p class="small">Have 3-5 thoughtful questions ready</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job Boards -->
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0"><i class="fas fa-briefcase me-2"></i>Popular Job Boards</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3 mb-3">
+                                <a href="https://linkedin.com/jobs" target="_blank" class="text-decoration-none">
+                                    <i class="fab fa-linkedin fa-3x text-primary mb-2"></i>
+                                    <h6>LinkedIn Jobs</h6>
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="https://indeed.com" target="_blank" class="text-decoration-none">
+                                    <i class="fas fa-briefcase fa-3x text-success mb-2"></i>
+                                    <h6>Indeed</h6>
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="https://glassdoor.com" target="_blank" class="text-decoration-none">
+                                    <i class="fas fa-building fa-3x text-warning mb-2"></i>
+                                    <h6>Glassdoor</h6>
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="https://angel.co" target="_blank" class="text-decoration-none">
+                                    <i class="fas fa-rocket fa-3x text-danger mb-2"></i>
+                                    <h6>AngelList</h6>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

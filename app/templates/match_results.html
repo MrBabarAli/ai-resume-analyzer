@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Match Results - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-chart-line me-2"></i>Job Match Results</h4>
+            </div>
+            <div class="card-body">
+                
+                <!-- Match Score -->
+                <div class="text-center mb-4">
+                    <div class="display-1">{{ "%.0f"|format(match.match_percentage) }}%</div>
+                    <h3>Overall Match</h3>
+                    <div class="progress mx-auto" style="width: 50%; height: 20px;">
+                        <div class="progress-bar bg-success" style="width: {{ match.match_percentage }}%;"></div>
+                    </div>
+                </div>
+                
+                <!-- Job Description Preview -->
+                <div class="card mb-4 bg-light">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Job Description Preview</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">{{ job_description }}</p>
+                    </div>
+                </div>
+                
+                <!-- Skills Comparison -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-check-circle me-2"></i>Matching Skills</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if match.matching_skills %}
+                                    {% for skill in match.matching_skills %}
+                                        <span class="badge bg-success p-2 me-2 mb-2">{{ skill }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted">No matching skills found</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card h-100 border-warning">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Missing Skills</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if match.missing_skills %}
+                                    {% for skill in match.missing_skills %}
+                                        <span class="badge bg-warning text-dark p-2 me-2 mb-2">{{ skill }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted">No missing skills! Perfect match!</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card h-100 border-info">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Extra Skills</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if match.extra_skills %}
+                                    {% for skill in match.extra_skills %}
+                                        <span class="badge bg-info p-2 me-2 mb-2">{{ skill }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted">No extra skills</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('match_job') }}" class="btn btn-primary">
+                        <i class="fas fa-redo me-2"></i>Try Another Match
+                    </a>
+                    <a href="{{ url_for('results') }}" class="btn btn-secondary">
+                        <i class="fas fa-chart-bar me-2"></i>Back to Results
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

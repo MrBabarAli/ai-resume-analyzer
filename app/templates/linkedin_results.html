@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}LinkedIn Content - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fab fa-linkedin me-2"></i>Your Optimized LinkedIn Content</h4>
+            </div>
+            <div class="card-body">
+                
+                <!-- Headline -->
+                <div class="card mb-4 border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-heading me-2"></i>Professional Headline</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead p-3 bg-light rounded">{{ headline }}</p>
+                        <button class="btn btn-sm btn-outline-primary copy-btn" data-copy="{{ headline }}">
+                            <i class="fas fa-copy me-1"></i>Copy Headline
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Summary Template -->
+                <div class="card mb-4 border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Summary Template</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="p-3 bg-light rounded" style="white-space: pre-line;">
+                            {{ summary_template }}
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary copy-btn mt-2" data-copy="{{ summary_template }}">
+                            <i class="fas fa-copy me-1"></i>Copy Summary Template
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tips for Customization -->
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="fas fa-pencil-alt me-2"></i>Customization Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li>Replace the bracketed [text] with your actual achievements</li>
+                            <li>Add specific numbers and metrics where possible</li>
+                            <li>Include keywords relevant to {{ target_role or 'your target role' }}</li>
+                            <li>Keep it between 3-5 short paragraphs</li>
+                            <li>End with a call-to-action</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('linkedin_optimization') }}" class="btn btn-primary">
+                        <i class="fas fa-redo me-2"></i>Generate Again
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="btn btn-info">
+                        <i class="fab fa-linkedin me-2"></i>Go to LinkedIn
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const text = this.getAttribute('data-copy');
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check me-1"></i>Copied!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+        });
+    });
+</script>
+{% endblock %}

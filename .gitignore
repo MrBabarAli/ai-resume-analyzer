@@ -1,0 +1,24 @@
+# Virtual Environment
+venv/
+__pycache__/
+*.pyc
+
+# Model files
+models_cache/
+*.bin
+*.safetensors
+
+# Uploads
+uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
+.env
+*.log
+
+# Database
+*.db
+chroma_db/

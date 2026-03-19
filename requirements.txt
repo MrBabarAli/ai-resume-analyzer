@@ -1,0 +1,34 @@
+# Flask
+Flask==2.3.3
+Flask-WTF==1.2.1
+python-dotenv==1.0.0
+
+# PDF Processing
+PyPDF2==3.0.1
+pdfplumber==0.10.3
+
+# NLP and Transformers - Updated versions for Python 3.12
+transformers==4.36.2
+torch==2.2.2
+torchvision==0.17.2
+sentence-transformers==2.2.2
+accelerate==0.26.1
+
+# NER Model - Use pip package instead of direct URL
+spacy==3.7.4
+https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+
+# Data Processing - Updated numpy
+numpy==1.26.3
+pandas==2.1.4
+
+# Utilities
+nltk==3.8.1
+scikit-learn==1.4.0
+tqdm==4.66.1
+
+# OpenAI (optional)
+openai==1.7.0
+
+# Frontend
+Bootstrap-Flask==2.3.0

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Gap Analysis - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-chart-line me-2"></i>Skill Gap Analysis</h4>
+            </div>
+            <div class="card-body">
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Your Skills:</strong> 
+                    {% for skill in skills %}
+                        <span class="badge bg-primary me-1">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                
+                <p class="lead mb-4">Select a target job role to see how your skills match and what you need to learn.</p>
+                
+                <form method="POST" class="mb-4">
+                    <div class="mb-3">
+                        <label for="target_role" class="form-label">Select Target Job Role:</label>
+                        <select class="form-select form-select-lg" id="target_role" name="target_role" required>
+                            <option value="" selected disabled>Choose a role...</option>
+                            {% for role in job_roles %}
+                                <option value="{{ role }}">{{ role }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-search me-2"></i>Analyze Skill Gap
+                    </button>
+                </form>
+                
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5><i class="fas fa-lightbulb me-2 text-warning"></i>Why analyze skill gaps?</h5>
+                        <ul class="mb-0">
+                            <li>Understand what skills you need for your dream job</li>
+                            <li>Get personalized course recommendations</li>
+                            <li>See your readiness score for different roles</li>
+                            <li>Plan your learning journey effectively</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

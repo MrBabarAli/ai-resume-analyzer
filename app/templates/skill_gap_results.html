@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Gap Results - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        
+        <!-- Overall Score Card -->
+        <div class="card mb-4 {% if gap_result.overall_score >= 80 %}bg-success{% elif gap_result.overall_score >= 60 %}bg-info{% else %}bg-warning{% endif %} text-white">
+            <div class="card-body text-center py-5">
+                <h1 class="display-1">{{ gap_result.overall_score }}%</h1>
+                <h3>Overall Match for {{ gap_result.target_role }}</h3>
+                <p class="lead">{{ gap_result.readiness_level }}</p>
+                <div class="progress mx-auto" style="height: 20px; max-width: 500px;">
+                    <div class="progress-bar bg-white" style="width: {{ gap_result.overall_score }}%;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- Required Skills -->
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-star me-2"></i>Required Skills
+                            <span class="badge bg-light text-dark float-end">Score: {{ gap_result.required_skills.score }}%</span>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>You Have ({{ gap_result.required_skills.matching|length }} of {{ gap_result.required_skills.total }}):</h6>
+                        <div class="mb-3">
+                            {% for skill in gap_result.required_skills.matching %}
+                                <span class="badge bg-success p-2 me-2 mb-2">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                        
+                        <h6>You Need ({{ gap_result.required_skills.missing|length }}):</h6>
+                        <div>
+                            {% for skill in gap_result.required_skills.missing %}
+                                <span class="badge bg-warning text-dark p-2 me-2 mb-2">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Preferred Skills -->
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-gem me-2"></i>Preferred Skills
+                            <span class="badge bg-light text-dark float-end">Score: {{ gap_result.preferred_skills.score }}%</span>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>You Have ({{ gap_result.preferred_skills.matching|length }} of {{ gap_result.preferred_skills.total }}):</h6>
+                        <div class="mb-3">
+                            {% for skill in gap_result.preferred_skills.matching %}
+                                <span class="badge bg-success p-2 me-2 mb-2">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                        
+                        <h6>Nice to Have ({{ gap_result.preferred_skills.missing|length }}):</h6>
+                        <div>
+                            {% for skill in gap_result.preferred_skills.missing %}
+                                <span class="badge bg-secondary p-2 me-2 mb-2">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Requirements Summary -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Education & Experience</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Education Required:</strong> {{ gap_result.education_required }}</p>
+                        <p><strong>Experience Required:</strong> {{ gap_result.experience_required }} years</p>
+                        <p><strong>Recommended Certifications:</strong></p>
+                        <ul>
+                            {% for cert in gap_result.certifications %}
+                                <li>{{ cert }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Similar Roles -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-briefcase me-2"></i>Other Roles You Might Like</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for role in similar_roles[:5] %}
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span>{{ role.role }}</span>
+                                <span class="badge bg-primary">{{ role.match_score }}% match</span>
+                            </div>
+                            <div class="progress mb-3" style="height: 5px;">
+                                <div class="progress-bar" style="width: {{ role.match_score }}%;"></div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Learning Path -->
+        {% if learning_path.skills_to_learn %}
+        <div class="card mb-4 border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-road me-2"></i>Personalized Learning Path</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-clock me-2"></i>
+                    Estimated total time: <strong>{{ learning_path.total_estimated_hours }} hours</strong> | 
+                    Daily commitment: <strong>{{ learning_path.daily_commitment }}</strong>
+                </div>
+                
+                {% for item in learning_path.skills_to_learn %}
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">
+                                {{ item.skill|capitalize }}
+                                <span class="badge {% if item.priority == 'High' %}bg-danger{% else %}bg-info{% endif %} float-end">
+                                    {{ item.priority }} Priority
+                                </span>
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                {% for course in item.courses %}
+                                    <div class="col-md-6 mb-2">
+                                        <div class="d-flex">
+                                            <i class="fas fa-book-open me-2 text-primary"></i>
+                                            <div>
+                                                <strong>{{ course.name }}</strong><br>
+                                                <small class="text-muted">{{ course.platform }} | {{ course.duration }} | {{ course.level }}</small>
+                                                <br>
+                                                <a href="{{ course.url }}" target="_blank" class="small">View Course <i class="fas fa-external-link-alt"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Action Buttons -->
+        <div class="text-center mt-4">
+            <a href="{{ url_for('skill_gap_analysis') }}" class="btn btn-primary btn-lg me-2">
+                <i class="fas fa-redo me-2"></i>Analyze Another Role
+            </a>
+            <a href="{{ url_for('career_path') }}" class="btn btn-info btn-lg">
+                <i class="fas fa-chart-bar me-2"></i>View Career Path
+            </a>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

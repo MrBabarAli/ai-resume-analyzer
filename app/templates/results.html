@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Resume Analysis Results</h4>
+                <a href="{{ url_for('match_job') }}" class="btn btn-light">
+                    <i class="fas fa-briefcase me-2"></i>Match with Jobs
+                </a>
+            </div>
+            <div class="card-body">
+                
+                <!-- File Info -->
+                <div class="alert alert-info">
+                    <i class="fas fa-file me-2"></i>
+                    <strong>File:</strong> {{ result.filename }}
+                </div>
+                
+                <!-- Personal Information -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-user-circle me-2"></i>Personal Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <th>Name:</th>
+                                        <td>{{ result.parsed.personal_info.name or 'Not found' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Email:</th>
+                                        <td>{{ result.parsed.personal_info.email or 'Not found' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Phone:</th>
+                                        <td>{{ result.parsed.personal_info.phone or 'Not found' }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Education</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if result.parsed.education %}
+                                    <ul class="list-group list-group-flush">
+                                        {% for edu in result.parsed.education %}
+                                            <li class="list-group-item">{{ edu }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <p class="text-muted">No education details found</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Summary -->
+                <div class="card mb-4 border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-magic me-2"></i>AI Generated Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">{{ result.summary.summary }}</p>
+                        <small class="text-muted">
+                            Generated using {{ result.summary.method }} • 
+                            Word count: {{ result.summary.word_count }}
+                        </small>
+                    </div>
+                </div>
+                
+                <!-- Skills Analysis -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Skills Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <div class="display-4">{{ result.skills.skill_count }}</div>
+                                    <div class="text-muted">Total Skills</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <div class="display-4">{{ result.skills.experience_level }}</div>
+                                    <div class="text-muted">Experience Level</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <div class="display-4">{{ result.skills.top_skills|length }}</div>
+                                    <div class="text-muted">Top Skills</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Categorized Skills -->
+                        {% for category, skills in result.skills.categorized_skills.items() %}
+                            {% if skills %}
+                                <div class="mb-4">
+                                    <h6 class="text-primary">{{ category }}</h6>
+                                    <div>
+                                        {% for skill in skills %}
+                                            <span class="badge bg-primary p-2 me-2 mb-2">{{ skill }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        <!-- Top Skills List -->
+                        {% if result.skills.top_skills %}
+                            <div class="mt-3">
+                                <h6 class="text-success">Top Skills:</h6>
+                                <div>
+                                    {% for skill in result.skills.top_skills %}
+                                        <span class="badge bg-success p-2 me-2 mb-2">{{ skill }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Experience Preview -->
+                {% if result.parsed.experience_preview %}
+                    <div class="card mb-4 border-secondary">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0"><i class="fas fa-briefcase me-2"></i>Experience Preview</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>{{ result.parsed.experience_preview }}</p>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                <!-- Summary Preview -->
+                {% if result.parsed.summary %}
+                    <div class="card mb-4 border-info">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>{{ result.parsed.summary }}</p>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                <!-- Sections Found -->
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0"><i class="fas fa-tags me-2"></i>Sections Identified</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for section in result.parsed.sections_found %}
+                            <span class="badge bg-secondary me-2 mb-2 p-2">{{ section }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('match_job') }}" class="btn btn-primary btn-lg me-2">
+                        <i class="fas fa-briefcase me-2"></i>Find Job Matches
+                    </a>
+                    <a href="{{ url_for('upload_resume') }}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-upload me-2"></i>Analyze Another Resume
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
